@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết xe - CARLUXE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="detail-page">
+
+    <header>
+        <div class="logo">CARLUXE</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">TRANG CHỦ</a></li>
+                <li><a href="cars.html" class="active">SIÊU XE</a></li>
+                <li><a href="cars.html">Ô TÔ</a></li>
+                <li><a href="#">DỊCH VỤ</a></li>
+                <li><a href="#">TIN TỨC</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <main class="detail-container">
+        <div class="detail-top-info">
+            <div class="name-price">
+                <h1>LAMBORGHINI AVENTADOR SVJ</h1>
+                <p class="price">$7,800,000</p>
+            </div>
+            <div class="availability">
+                <i class="fa-solid fa-circle-check"></i> Còn hàng tại Showroom
+            </div>
+        </div>
+
+        <div class="detail-main-grid">
+            <div class="gallery-section">
+                <div class="main-image">
+                    <img id="expandedImg" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=800" alt="Main Car">
+                </div>
+                <div class="thumbnail-row">
+                    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=200" onclick="changeImage(this)">
+                    <img src="images/image copy 7.png" onclick="changeImage(this)">
+                    <img src="images/image copy 5.png" onclick="changeImage(this)">
+                    <img src="https://images.unsplash.com/photo-1621135802920-133df287f89c?q=80&w=200" onclick="changeImage(this)">
+                </div>
+            </div>
+
+            <div class="specs-sidebar">
+                <div class="spec-table">
+                    <div class="spec-row"><span>Năm sản xuất</span> <strong>2021</strong></div>
+                    <div class="spec-row"><span>Số km đã đi</span> <strong>2.500 km</strong></div>
+                    <div class="spec-row"><span>Hộp số</span> <strong>Tự động</strong></div>
+                    <div class="spec-row"><span>Nhiên liệu</span> <strong>Xăng</strong></div>
+                    <div class="spec-row"><span>Công suất</span> <strong>770 HP</strong></div>
+                    <div class="spec-row"><span>Màu sắc</span> <strong>Đen Nhám</strong></div>
+                    <div class="spec-row"><span>Tình trạng</span> <strong>Đã qua sử dụng</strong></div>
+                </div>
+
+                <div class="cta-group">
+                    <button class="btn-primary-red">LIÊN HỆ NGAY</button>
+                    <button class="btn-outline">ĐẶT LỊCH XEM XE</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-description">
+            <h3>MÔ TẢ</h3>
+            <p>Lamborghini Aventador SVJ là đỉnh cao của dòng Aventador với động cơ V12 mạnh mẽ nhất. Xe được trang bị hệ thống khí động học chủ động ALA 2.0 giúp tối ưu khả năng vận hành ở tốc độ cao.</p>
+        </div>
+
+        <div class="tech-grid-horizontal">
+            <div class="tech-item">
+                <i class="fa-solid fa-microchip"></i>
+                <p>ĐỘNG CƠ</p>
+                <strong>6.5L V12</strong>
+            </div>
+            <div class="tech-item">
+                <i class="fa-solid fa-bolt"></i>
+                <p>CÔNG SUẤT</p>
+                <strong>770 HP</strong>
+            </div>
+            <div class="tech-item">
+                <i class="fa-solid fa-gauge-high"></i>
+                <p>MOMEN XOẮN</p>
+                <strong>720 Nm</strong>
+            </div>
+            <div class="tech-item">
+                <i class="fa-solid fa-stopwatch"></i>
+                <p>0-100 KM/H</p>
+                <strong>2.8s</strong>
+            </div>
+            <div class="tech-item">
+                <i class="fa-solid fa-wind"></i>
+                <p>TỐC ĐỘ TỐI ĐA</p>
+                <strong>350 km/h</strong>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function changeImage(img) {
+            var expandImg = document.getElementById("expandedImg");
+            expandImg.src = img.src;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Vip</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <main class="vip-container">
+    <div class="vip-wrapper">
+        <div class="vip-header">
+            <h2 class="sidebar-logo" style="color: #d90429; font-size: 40px; margin-bottom: 10px;">CARLUXE</h2>
+            <p class="sidebar-subtitle" id="mainTitle">CHỌN GÓI ĐẶC QUYỀN CỦA BẠN</p>
+        </div>
+
+        <div class="packages-grid" id="packagesGrid">
+            <div class="package-card" onclick="goToPayment('SILVER','5.000.000VND')">
+                <div class="package-icon"><i class="fa-solid fa-award"></i></div>
+                <h3>SILVER</h3>
+                <div class="price">5.000.000 VND<span>/năm</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Giảm 10% dịch vụ </li>
+                    <li><i class="fa-solid fa-check"></i> Đặt lịch ưu tiên </li>
+                </ul>
+                <button class="select-btn">CHỌN GÓI</button>
+            </div>
+
+            <div class="package-card featured" onclick="goToPayment('GOLD', '7.500.000VND')">
+                <div class="package-icon"><i class="fa-solid fa-crown"></i></div>
+                <h3>GOLD</h3>
+                <div class="price">7.500.000 VND<span>/năm</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Giảm 20% dịch vụ </li>
+                    <li><i class="fa-solid fa-check"></i> Miễn phí 3 buổi sửa xe </li>
+                    <li><i class="fa-solid fa-check"></i> Đặt lịch ưu tiên </li>
+                </ul>
+                <button class="select-btn">CHỌN GÓI</button>
+            </div>
+
+            <div class="package-card" onclick="goToPayment('PLATINUM','10.000.000VND')">
+                <div class="package-icon"><i class="fa-solid fa-gem"></i></div>
+                <h3>PLATINUM</h3>
+                <div class="price">10.000.000 VND<span>/năm</span></div>
+                <ul>
+                    <li><i class="fa-solid fa-check"></i> Giảm 40% dịch vụ </li>
+                    <li><i class="fa-solid fa-check"></i> Miễn phí phụ tụng 12 tháng </li>
+                    <li><i class="fa-solid fa-check"></i> Cứu hộ 24/7 toàn quốc miễn phí</li>
+                    <li><i class="fa-solid fa-check"></i> Đặt lịch ưu tiên </li>
+                </ul>
+                <button class="select-btn">CHỌN GÓI</button>
+            </div>
+        </div>
+
+        <div class="registration-box hidden" id="paymentSection">
+            <button class="back-btn" onclick="backToPackages()">
+                <i class="fa-solid fa-arrow-left"></i> Quay lại chọn gói
+            </button>
+            <h3 id="paymentTitle" style="margin-top: 20px;">THANH TOÁN GÓI GOLD</h3>
+            <p style="color: #888; margin-bottom: 30px;">Vui lòng chọn phương thức để hoàn tất đăng ký</p>
+            
+            <div class="payment-methods">
+                <div class="payment-item" onclick="finalConfirm('Ngân hàng')">
+                    <i class="fa-solid fa-building-columns"></i>
+                    <div class="payment-text">
+                        <span>Chuyển khoản Ngân hàng</span>
+                        <small>Hỗ trợ tất cả ngân hàng nội địa</small>
+                    </div>
+                </div>
+                <div class="payment-item" onclick="finalConfirm('Ví điện tử')">
+                    <i class="fa-solid fa-wallet"></i>
+                    <div class="payment-text">
+                        <span>Ví MoMo / ZaloPay</span>
+                        <small>Thanh toán nhanh qua mã QR</small>
+                    </div>
+                </div>
+                <div class="payment-item" onclick="finalConfirm('Thẻ quốc tế')">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <div class="payment-text">
+                        <span>Thẻ Visa / Mastercard</span>
+                        <small>Xử lý thanh toán quốc tế</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    function goToPayment(packageName, price) {
+        // Ẩn danh sách gói
+        document.getElementById('packagesGrid').classList.add('hidden');
+        // Hiện cổng thanh toán
+        document.getElementById('paymentSection').classList.remove('hidden');
+        // Cập nhật tiêu đề hiển thị gói đã chọn
+        document.getElementById('paymentTitle').innerHTML = `THANH TOÁN GÓI <span style="color:#d90429">${packageName}</span> (${price})`;
+        document.getElementById('mainTitle').innerText = "HOÀN TẤT ĐĂNG KÝ";
+    }
+
+    function backToPackages() {
+        document.getElementById('paymentSection').classList.add('hidden');
+        document.getElementById('packagesGrid').classList.remove('hidden');
+        document.getElementById('mainTitle').innerText = "CHỌN GÓI ĐẶC QUYỀN CỦA BẠN";
+    }
+
+    function finalConfirm(method) {
+        alert("Đang kết nối đến cổng thanh toán " + method + "...");
+        // Logic thực tế sẽ chuyển hướng đến trang checkout ở đây
+    }
+</script>
+    
+</body>
+</html>

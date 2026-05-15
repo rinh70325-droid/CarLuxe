@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phụ Tùng Siêu Xe - CARLUXE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="cart-wrapper">
+        <div class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <main class="accessories-container">
+        <div class="wrapper">
+            <div class="accessories-header">
+                <h2 class="sidebar-logo" style="color: #d90429; font-size: 40px; margin-bottom: 10px;">CARLUXE</h2>
+                <p class="sidebar-subtitle">PHỤ TÙNG & ĐỒ CHƠI SIÊU XE CHÍNH HÃNG</p>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-badge">Hot</div>
+                    <div class="product-img">
+                        <img src="images/image copy 9.png" alt="Mâm xe">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Mâm xe / Forgiato</span>
+                        <h4>Mâm đúc hợp kim 22" - Matte Black</h4>
+                        <div class="product-price">115.000.000 VNĐ</div>
+                        <button class="add-to-cart" onclick="addToCart('Mâm đúc hợp kim 22')">THÊM VÀO GIỎ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/image copy 10.png" alt="Vô lăng">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Nội thất / Carbon</span>
+                        <h4>Vô lăng Carbon Fiber Custom</h4>
+                        <div class="product-price">52.500.000 VNĐ</div>
+                        <button class="add-to-cart" onclick="addToCart('Vô lăng Carbon Fiber')">THÊM VÀO GIỎ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">New</div>
+                    <div class="product-img">
+                        <img src="images/image copy 11.png" alt="Hệ thống pô">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Hiệu năng / Akrapovic</span>
+                        <h4>Hệ thống ống xả Titanium Full-set</h4>
+                        <div class="product-price">220.000.000 VNĐ</div>
+                        <button class="add-to-cart" onclick="addToCart('Hệ thống ống xả Titanium')">THÊM VÀO GIỎ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/image copy 12.png" alt="Phanh xe">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Hiệu năng / Brembo</span>
+                        <h4>Phanh gốm Carbon Ceramic</h4>
+                        <div class="product-price">310.000.000 VNĐ</div>
+                        <button class="add-to-cart" onclick="addToCart('Phanh gốm Carbon')">THÊM VÀO GIỎ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/image copy 13.png" alt="Ghế đua">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Nội thất / Recaro</span>
+                        <h4>Ghế đua Carbon bọc da Alcantara</h4>
+                        <div class="product-price">85.000.000 VNĐ</div>
+                        <button class="add-to-cart" onclick="addToCart('Ghế đua Carbon')">THÊM VÀO GIỎ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/image copy 14.png" alt="Cánh gió">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Bodykit / Mansory</span>
+                        <h4>Cánh gió đuôi Carbon GT Style</h4>
+                        <div class="product-price">48.000.000 VNĐ</div>
+                        <button class="add-to-cart" onclick="addToCart('Cánh gió đuôi Carbon')">THÊM VÀO GIỎ</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge">Sale</div>
+                    <div class="product-img">
+                        <img src="images/image copy 15.png" alt="Ốp gương">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Phụ kiện / Carbon</span>
+                        <h4>Ốp gương chiếu hậu Carbon Fiber</h4>
+                        <div class="product-price">12.500.000 VNĐ</div>
+                        <button class="add-to-cart" onclick="addToCart('Ốp gương Carbon')">THÊM VÀO GIỎ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let count = 0;
+        function addToCart(productName) {
+            // Tăng số lượng giỏ hàng
+            count++;
+            document.getElementById('cart-count').innerText = count;
+
+            // Hiển thị thông báo (Toast)
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> Đã thêm <strong>${productName}</strong> vào giỏ hàng!`;
+            
+            toastContainer.appendChild(toast);
+
+            // Tự động xóa thông báo sau 3 giây
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.5s forwards';
+                setTimeout(() => toast.remove(), 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

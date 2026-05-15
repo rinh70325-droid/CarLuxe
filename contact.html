@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - CARLUXE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">CARLUXE</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">TRANG CHỦ</a></li>
+                <li><a href="cars.html">SIÊU XE</a></li>
+                <li><a href="cars.html">Ô TÔ</a></li>
+                <li><a href="services.html">DỊCH VỤ</a></li>
+                <li><a href="news.html">TIN TỨC</a></li>
+                <li><a href="about.html">VỀ CHÚNG TÔI</a></li>
+                <li><a href="contact.html" class="active">LIÊN HỆ</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <a href="login.html" class="user-link"><i class="fa-regular fa-user"></i></a>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <main class="contact-page">
+        <div class="contact-container">
+            
+            <div class="contact-info">
+                <h2>Thông tin liên hệ</h2>
+                <div class="info-item">
+                    <div class="icon-circle"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <p class="label">Hotline</p>
+                        <p class="detail">0996 267 781</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-circle"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <p class="label">Email</p>
+                        <p class="detail">contact@carluxe.vn</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-circle"><i class="fas fa-location-dot"></i></div>
+                    <div>
+                        <p class="label">Địa chỉ</p>
+                        <p class="detail">Số 180 Cao Lỗ, Quận 8, TP. HCM</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-circle"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <p class="label">Giờ làm việc</p>
+                        <p class="detail">8:00 - 20:00 (T2 - CN)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-section">
+                <div class="map-box">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.95441582563!2d106.67525717590518!3d10.738002459898086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f62a90e5dbd%3A0x674d5133d5451c1!2zMTgwIENhbyBM4buXLCBQaMaw4budbmcgNCwgUXXhuq1uIDgsIEjhu5MgQ2jDryBNaW5oLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1715183000000!5m2!1svi!2s" width="100%" height="250" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <form class="booking-form">
+                    <div class="input-row">
+                        <input type="text" placeholder="Họ và tên*" required>
+                        <input type="tel" placeholder="Số điện thoại*" required>
+                    </div>
+                    <input type="email" placeholder="Email">
+                    <textarea rows="4" placeholder="Nội dung yêu cầu tư vấn & đặt lịch xem xe..."></textarea>
+                    <button type="submit" class="btn-primary">GỬI YÊU CẦU</button>
+                </form>
+            </div>
+            <div id="success-modal" class="modal-overlay">
+                <div class="modal-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>GỬI THÀNH CÔNG!</h2>
+                    <p>Cảm ơn bạn đã tin tưởng CARLUXE. Đội ngũ chuyên viên của chúng tôi sẽ liên hệ với bạn trong vòng 15 phút tới.</p>
+                    <button id="close-success" class="btn-primary">ĐỒNG Ý</button>
+                 </div>
+            </div>
+
+        </div>
+        <script>
+            const bookingForm = document.querySelector('.booking-form');
+            const successModal = document.getElementById('success-modal');
+            const closeSuccess = document.getElementById('close-success');
+
+            // Khi người dùng bấm Gửi
+            bookingForm.onsubmit = function(e) {
+                e.preventDefault(); // Ngăn trang web tải lại
+                
+                // Hiện Popup thành công
+                successModal.style.display = 'flex';
+                setTimeout(() => {
+                    successModal.classList.add('show');
+                }, 10);
+                
+                // Xóa sạch dữ liệu đã nhập trong form cho sạch sẽ
+                bookingForm.reset();
+            };
+
+            // Khi bấm nút Đồng ý để đóng popup
+            closeSuccess.onclick = function() {
+                successModal.classList.remove('show');
+                setTimeout(() => {
+                    successModal.style.display = 'none';
+                }, 300);
+            };
+        </script>
+    </main>
+
+</body>
+</html>

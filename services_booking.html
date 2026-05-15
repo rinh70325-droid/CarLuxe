@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đặt Lịch Bảo Dưỡng - CARLUXE</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">CARLUXE</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">TRANG CHỦ</a></li>
+                <li><a href="cars.html">SIÊU XE</a></li>
+                <li><a href="services.html">DỊCH VỤ</a></li>
+                <li><a href="news.html">TIN TỨC</a></li>
+                <li><a href="contact.html">LIÊN HỆ</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <a href="login.html" class="user-link"><i class="fa-regular fa-user"></i></a>
+            <i class="fa-solid fa-bars" id="menu-icon"></i>
+        </div>
+    </header>
+
+    <main class="booking-page">
+        <div class="booking-wrapper">
+            <div class="booking-header">
+                <h1>ĐẶT LỊCH BẢO DƯỠNG</h1>
+                <p>Đội ngũ kỹ thuật viên chuyên nghiệp sẵn sàng chăm sóc "xế yêu" của bạn</p>
+            </div>
+
+            <form class="service-form" id="bookingForm">
+                <div class="form-section">
+                    <h3><i class="fas fa-user-circle"></i> Thông tin chủ xe</h3>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label>Họ và tên*</label>
+                            <input type="text" placeholder="Nhập họ tên của quý khách" required>
+                        </div>
+                        <div class="input-box">
+                            <label>Số điện thoại*</label>
+                            <input type="tel" placeholder="Số điện thoại nhận tin nhắn" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-car"></i> Thông tin xe & Dịch vụ</h3>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label>Biển số xe / Số VIN*</label>
+                            <input type="text" placeholder="VD: 51F-123.45" required>
+                        </div>
+                        <div class="input-box">
+                            <label>Loại dịch vụ*</label>
+                            <select required>
+                                <option value="">-- Chọn gói dịch vụ --</option>
+                                <option>Thay nhớt & Lọc gió</option>
+                                <option>Bảo dưỡng định kỳ (5k, 10k, 20k km)</option>
+                                <option>Kiểm tra hệ thống phanh</option>
+                                <option>Chăm sóc nội/ngoại thất (Detailing)</option>
+                                <option>Sửa chữa máy / Gầm</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3><i class="fas fa-clock"></i> Thời gian mong muốn</h3>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label>Ngày hẹn*</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="input-box">
+                            <label>Khung giờ*</label>
+                            <select required>
+                                <option value="">-- Chọn giờ --</option>
+                                <option>08:00 - 10:00</option>
+                                <option>10:00 - 12:00</option>
+                                <option>13:30 - 15:30</option>
+                                <option>15:30 - 17:30</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note-section">
+                    <label class="note-label">GHI CHÚ TÌNH TRẠNG XE</label>
+                    <textarea rows="6" placeholder="Mô tả các dấu hiệu bất thường của xe (nếu có)..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">XÁC NHẬN ĐẶT LỊCH</button>
+            </form>
+        </div>
+    </main>
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content">
+            <i class="fas fa-check-circle success-icon"></i>
+            <h2>ĐẶT LỊCH THÀNH CÔNG!</h2>
+            <p>CARLUXE đã nhận được yêu cầu của bạn. Chuyên viên sẽ gọi lại xác nhận trong ít phút.</p>
+            <button type="button" id="close-modal" class="btn-close-modal">ĐỒNG Ý</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bookingForm = document.getElementById('bookingForm');
+            const successModal = document.getElementById('success-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            if(bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault(); 
+                    successModal.style.display = 'flex'; 
+                    setTimeout(() => {
+                        successModal.classList.add('show'); 
+                    }, 10);
+                });
+            }
+
+            if(closeModalBtn) {
+                closeModalBtn.addEventListener('click', function() {
+                    successModal.classList.remove('show');
+                    setTimeout(() => {
+                        successModal.style.display = 'none';
+                    }, 300);
+                    bookingForm.reset(); 
+                });
+            }
+        });
+    </script>
+                
+
+</body>
+</html>

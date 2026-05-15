@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARLUXE - Đẳng Cấp Không Giới Hạn</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">CARLUXE</div>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">TRANG CHỦ</a></li>
+                <li><a href="cars.html">SIÊU XE</a></li>
+                <li><a href="cars.html">Ô TÔ</a></li>
+                <li><a href="services.html">DỊCH VỤ</a></li>
+                <li><a href="news.html">TIN TỨC</a></li>
+                <li><a href="about.html">VỀ CHÚNG TÔI</a></li>
+                <li><a href="contact.html">LIÊN HỆ</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <a href="login.html" class="user-link"><i class="fa-regular fa-user"></i></a>
+            <i class="fa-solid fa-bars" id="menu-icon" style="cursor: pointer;"></i>
+        </div>
+
+        <div id="side-menu" class="side-menu">
+            <div class="menu-header">
+                <div class="logo">CARLUXE</div>
+                <i class="fa-solid fa-xmark" id="close-menu" style="cursor: pointer;"></i>
+            </div>
+    
+        <nav class="side-nav">
+            <ul>
+                <li class="menu-label">DỊCH VỤ CỦA CHÚNG TÔI</li>
+                <li>
+                    <a href="contact.html">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>ĐẶT LỊCH XEM XE</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="services_booking.html">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                        <span>ĐẶT LỊCH BẢO DƯỠNG</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="vippackage.html">
+                        <i class="fa-solid fa-crown"></i>
+                        <span>ĐĂNG KÝ MEMBER VIP</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="accessories.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>PHỤ TÙNG XE</span>
+                    </a>
+                </li>
+                
+            </ul>
+        </nav>
+
+        <div class="menu-footer">
+            <p>HOTLINE: 0996 267 781</p>
+            <div class="social-links">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="menu-overlay" class="menu-overlay"></div>
+    </header>
+
+    <section class="hero">
+        
+        <div class="hero-content">
+            <h1>ĐẲNG CẤP<br>KHÔNG GIỚI HẠN</h1>
+            <p>Khám phá siêu xe và ô tô hàng đầu thế giới</p>
+            <a href="cars.html" class="btn-primary" style="text-decoration: none; display: inline-block;">
+             KHÁM PHÁ NGAY</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=1000&auto=format&fit=crop" alt="Lamborghini">
+        </div>
+    </section>
+
+    <section class="search-container">
+        <div class="search-bar">
+            <select name="brand">
+                <option value="">Hãng xe</option>
+                <option value="Lamborghini">Lamborghini</option>
+                <option value="Ferrari">Ferrari</option>
+                <option value="Porsche">Porsche</option>
+                <option value="Bugatti">Bugatti</option>
+                <option value="Honda">Honda</option>
+                <option value="Toyota">Toyota</option>
+                <option value="BMW">BMW</option>
+                <option value="Suzuki">Suzuki</option>
+            </select>
+                <select name="model">
+                <option value="">Dòng xe</option>
+                <option value="sport">Siêu xe thể thao</option>
+                <option value="family">Xe gia đình</option>
+                <option value="suv">SUV hạng sang</option>
+                <option value="sedan">Sedan cao cấp</option>
+                <option value="convertible">Xe mui trần</option>
+                
+            </select>
+
+            <select name="price">
+                <option value="">Khoảng giá</option>
+                <option value="under">Dưới 1 Tỷ</option>
+                <option value="1-5">1 - 5 Tỷ</option>
+                <option value="5-10">5 - 10 Tỷ</option>
+                <option value="10-20">10 - 20 Tỷ</option>
+                <option value="over-20">Trên 20 Tỷ</option>
+            </select>
+
+            <select name="status">
+                <option value="">Tình trạng</option>
+                <option value="new">Mới nhất</option>
+                <option value="used">Đã qua sử dụng</option>
+                <option value="collect">HOT</option>
+            </select>
+            
+            <form action="cars.html" style="display: flex; flex: 3; gap: 10px;">
+                <input type="text" placeholder="Tìm kiếm xe..." name="search">
+                <button type="submit" class="btn-search">TÌM KIẾM</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="categories">
+    <h2>DANH MỤC NỔI BẬT</h2>
+    <p>Lựa chọn đa dạng các dòng xe đẳng cấp</p>
+        <div class="category-grid">
+            <a href="cars.html?type=supercar" class="cat-item">
+                <i class="fa-solid fa-car-side"></i>
+                <p>SIÊU XE</p>
+            </a>
+            <a href="cars.html?type=coupe" class="cat-item">
+                <i class="fa-solid fa-car-rear"></i>
+                <p>COUPE</p>
+            </a>
+            <a href="cars.html?type=suv" class="cat-item">
+                <i class="fa-solid fa-truck-pickup"></i>
+                <p>SUV</p>
+            </a>
+            <a href="cars.html?type=sedan" class="cat-item">
+                <i class="fa-solid fa-car"></i>
+                <p>SEDAN</p>
+            </a>
+            <a href="cars.html?type=roadster" class="cat-item">
+                <i class="fa-solid fa-car-side"></i>
+                <p>ROADSTER</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-item">
+            <i class="fa-solid fa-car"></i>
+            <div><strong>XE CHÍNH HÃNG</strong><br>Cam kết 100% chính hãng</div>
+        </div>
+        <div class="feature-item">
+            <i class="fa-solid fa-tags"></i>
+            <div><strong>GIÁ TỐT NHẤT</strong><br>Giá cạnh tranh thị trường</div>
+        </div>
+        <div class="feature-item">
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+            <div><strong>HỖ TRỢ TRẢ GÓP</strong><br>Thủ tục nhanh chóng</div>
+        </div>
+        <div class="feature-item">
+            <i class="fa-solid fa-award"></i>
+            <div><strong>BẢO HÀNH UY TÍN</strong><br>Bảo hành chính hãng</div>
+        </div>
+    </section>
+
+    
+
+    <footer>
+        <div class="footer-content">
+            <p><i class="fa-solid fa-location-dot"></i> 180 Cao Lỗ, Phường Chánh Hưng, TP.HCM</p>
+            <p><i class="fa-solid fa-phone"></i> Hotline: 0996 267 781</p>
+            <p><i class="fa-solid fa-envelope"></i> Email: contact@carluxe.vn</p>
+        </div>
+    </footer>
+    <script>
+        const menuIcon = document.getElementById('menu-icon');
+        const sideMenu = document.getElementById('side-menu');
+        const closeMenu = document.getElementById('close-menu');
+        const overlay = document.getElementById('menu-overlay');
+
+        // Mở cột menu
+        menuIcon.onclick = () => {
+            sideMenu.classList.add('active');
+            overlay.classList.add('active');
+        };
+
+        // Đóng cột menu
+        const hideSideMenu = () => {
+            sideMenu.classList.remove('active');
+            overlay.classList.remove('active');
+        };
+
+        closeMenu.onclick = hideSideMenu;
+        overlay.onclick = hideSideMenu;
+    </script>
+
+</body>
+</html>

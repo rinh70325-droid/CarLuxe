@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARLUXE - Danh Sách Xe</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="cars-page">
+
+    <header>
+        <div class="logo">CARLUXE</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">TRANG CHỦ</a></li>
+                <li><a href="cars.html" class="active">SIÊU XE</a></li>
+                <li><a href="cars.html">Ô TÔ</a></li>
+                <li><a href="services.html">DỊCH VỤ</a></li>
+                <li><a href="news.html">TIN TỨC</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-regular fa-user"></i>
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <main class="container">
+        <aside class="sidebar">
+            <h3>BỘ LỌC TÌM KIẾM</h3>
+            
+            <div class="filter-group">
+                <label>Hãng xe</label>
+                <select><option>Tất cả hãng</option></select>
+            </div>
+
+            <div class="filter-group">
+                <label>Dòng xe</label>
+                <select><option>Tất cả dòng</option></select>
+            </div>
+
+            <div class="filter-group">
+                <label>Khoảng giá</label>
+                <div class="range-container">
+                    <input type="range" id="priceRange" min="500" max="10000" step="100" value="500">
+                        <div class="range-values">
+                            <span id="currentPrice">500 triệu</span>
+                        </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <label>Tình trạng</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="new"> <label for="new">Mới</label><br>
+                    <input type="checkbox" id="used"> <label for="used">Đã qua sử dụng</label>
+                </div>
+            </div>
+
+            <button class="btn-filter">ÁP DỤNG</button>
+        </aside>
+
+        <section class="product-section">
+            <div class="list-header">
+                <h2>TẤT CẢ XE</h2>
+                <div class="view-options">
+                    <i class="fa-solid fa-grid-2"></i>
+                    <i class="fa-solid fa-list"></i>
+                </div>
+            </div>
+
+            
+            <div class="product-grid">
+                <a href="detail.html" class="car-link">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=500" alt="Xe">
+                        <div class="car-info">
+                            <h4>Lamborghini Aventador</h4>
+                            <p class="price">21.500.000.000đ</p>
+                        </div>
+                    </div>
+                </a>
+                <a href="detail.html" class="car-link">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?q=80&w=500" alt="Xe">
+                        <div class="car-info">
+                            <h4>Ferrari 488 Pista</h4>
+                            <p class="price">18.200.000.000đ</p>
+                        </div>
+                    </div>
+
+                </a>
+
+                <a href="detail.html" class="car-link">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?q=80&w=500" alt="McLaren 720S">
+                        <div class="car-info">
+                            <h4>McLaren 720S</h4>
+                            <p class="price">15.500.000.000đ</p>
+                        </div>
+                    </div>
+
+                </a>
+
+                <a href="detail.html" class="car-link">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=500" alt="Mercedes AMG G63">
+                        <div class="car-info">
+                            <h4>Mercedes-AMG G63</h4>
+                            <p class="price">12.800.000.000đ</p>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="detail.html" class="car-link">
+                    <div class="car-card">
+                        <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=500" alt="Range Rover">
+                        <div class="car-info">
+                            <h4>Range Rover Autobiography</h4>
+                            <p class="price">11.200.000.000đ</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+<script>
+    const priceRange = document.getElementById('priceRange');
+    const currentPrice = document.getElementById('currentPrice');
+
+    function updateSlider() {
+        let val = priceRange.value;
+        let displayVal = "";
+
+        // Định dạng hiển thị chữ
+        if (val >= 10000) {
+            displayVal = "Trên 10 tỷ";
+        } else if (val >= 1000) {
+            displayVal = (val / 1000).toFixed(1) + " tỷ";
+        } else {
+            displayVal = val + " triệu";
+        }
+
+        currentPrice.innerText = displayVal;
+
+        // Tính toán phần trăm để tô màu tím cho thanh slider
+        const min = priceRange.min;
+        const max = priceRange.max;
+        const percent = ((val - min) / (max - min)) * 100;
+
+        // Cập nhật background gradient: Màu tím cho phần đã qua, màu trắng xám cho phần còn lại
+        priceRange.style.background = `linear-gradient(to right, #a855f7 0%, #a855f7 ${percent}%, #e0e0e0 ${percent}%, #e0e0e0 100%)`;
+    }
+
+    // Lắng nghe sự kiện kéo chuột
+    priceRange.addEventListener('input', updateSlider);
+
+    // Chạy hàm lần đầu khi trang vừa load
+    updateSlider();
+</script>
+</body>
+</html>
